@@ -1,0 +1,99 @@
+﻿<Page x:Class="AkhmetshinLibraryFund.EmployeesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Сотрудники">
+
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="320"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="0,0,15,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="175"/>
+            </Grid.RowDefinitions>
+
+            <DataGrid Grid.Row="0" Name="StaffDG" AutoGenerateColumns="False" IsReadOnly="True"
+                      CanUserAddRows="False" SelectionMode="Single" Margin="0,0,0,10"
+                      SelectionChanged="StaffDG_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                    <DataGridTextColumn Header="Должность" Binding="{Binding Должности.Название_должности}" Width="135"/>
+                    <DataGridTextColumn Header="Библиотека" Binding="{Binding Библиотека.Название_библиотеки}" Width="*"/>
+                    <DataGridTextColumn Header="Образование" Binding="{Binding Образование}" Width="145"/>
+                    <DataGridTextColumn Header="Дата рожд." Binding="{Binding Год_рождения}" Width="80"/>
+                    <DataGridTextColumn Header="Принят" Binding="{Binding Год_поступления_на_работу}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Name="TransferHeaderTB" Text="История перемещений сотрудника (выберите сотрудника выше)"
+                               FontWeight="Bold" FontSize="13" Foreground="#2C3E50" Margin="0,0,0,6"/>
+
+                    <DataGrid Grid.Row="1" Name="TransfersDG" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата и время" Binding="{Binding TransferDateStr}" Width="115"/>
+                            <DataGridTextColumn Header="Событие" Binding="{Binding ActionType}" Width="115"/>
+                            <DataGridTextColumn Header="Откуда" Binding="{Binding FromLibrary}" Width="*"/>
+                            <DataGridTextColumn Header="Куда" Binding="{Binding ToLibrary}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource CardBorderStyle}" Padding="10" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Перевод в другой филиал" FontWeight="Bold" FontSize="14" Foreground="#2C3E50" Margin="0,0,0,8"/>
+                        <TextBlock Text="Целевая библиотека:" Margin="0,0,0,3"/>
+                        <ComboBox Name="TransferLibCB" DisplayMemberPath="Название_библиотеки" SelectedValuePath="Код_библиотеки" Margin="0,0,0,8"/>
+                        <Button Name="TransferBtn" Content="Перевести сотрудника" Click="TransferBtn_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardBorderStyle}" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="Приём нового сотрудника" FontWeight="Bold" FontSize="14" Foreground="#2C3E50" Margin="0,0,0,8"/>
+
+                        <TextBlock Text="Библиотека:" Margin="0,0,0,2"/>
+                        <ComboBox Name="NewLibCB" DisplayMemberPath="Название_библиотеки" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Должность:" Margin="0,0,0,2"/>
+                        <ComboBox Name="PositionCB" DisplayMemberPath="Название_должности" SelectionChanged="PositionCB_SelectionChanged" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Минимальное образование:" Margin="0,0,0,2"/>
+                        <ComboBox Name="EducationCB" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Фамилия:" Margin="0,0,0,2"/>
+                        <TextBox Name="LastNameTB" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Имя:" Margin="0,0,0,2"/>
+                        <TextBox Name="FirstNameTB" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Отчество (необязательно):" Margin="0,0,0,2"/>
+                        <TextBox Name="MiddleNameTB" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Дата рождения (18–80 лет):" Margin="0,0,0,2"/>
+                        <DatePicker Name="BirthDateDP" Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Дата поступления на работу:" Margin="0,0,0,2"/>
+                        <DatePicker Name="HireDateDP" Margin="0,0,0,10"/>
+
+                        <Button Name="AddStaffBtn" Content="Добавить в штат" Click="AddStaffBtn_Click"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

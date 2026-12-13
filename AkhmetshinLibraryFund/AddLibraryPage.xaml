@@ -1,0 +1,49 @@
+﻿<Page x:Class="AkhmetshinLibraryFund.AddLibraryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Добавление библиотеки">
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Style="{StaticResource CardBorderStyle}" Padding="20" Width="440">
+            <StackPanel>
+                <TextBlock Text="Новая библиотека" FontSize="16" FontWeight="Bold" Foreground="#2C3E50"
+                           HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Название библиотеки:"/>
+                <TextBox Name="NameTB" Margin="0,2,0,8"/>
+
+                <TextBlock Text="Город:"/>
+                <TextBox Name="CityTB" Margin="0,2,0,8"/>
+
+                <TextBlock Text="Адрес (тип, улица, дом):"/>
+                <Grid Margin="0,2,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="85"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="85"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ComboBox Grid.Column="0" Name="StreetTypeCB" Margin="0,0,6,0">
+                        <ComboBoxItem Content="ул." IsSelected="True"/>
+                        <ComboBoxItem Content="пр-кт"/>
+                        <ComboBoxItem Content="пер."/>
+                        <ComboBoxItem Content="б-р"/>
+                        <ComboBoxItem Content="ш."/>
+                        <ComboBoxItem Content="пл."/>
+                    </ComboBox>
+
+                    <TextBox Grid.Column="1" Name="StreetNameTB" Margin="0,0,6,0"
+                             PreviewTextInput="StreetNameTB_PreviewTextInput"
+                             PreviewKeyDown="StreetNameTB_PreviewKeyDown"
+                             DataObject.Pasting="StreetNameTB_Pasting"/>
+                    <TextBox Grid.Column="2" Name="HouseTB" MaxLength="10"/>
+                </Grid>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Name="SaveBtn" Content="Сохранить" Width="130" Margin="0,0,10,0" Click="SaveBtn_Click"/>
+                    <Button Name="CancelBtn" Content="Отмена" Width="100" Background="White" Click="CancelBtn_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

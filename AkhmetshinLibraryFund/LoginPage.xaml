@@ -1,0 +1,25 @@
+﻿<Page x:Class="AkhmetshinLibraryFund.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Авторизация">
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Style="{StaticResource CardBorderStyle}" Padding="25" Width="350">
+            <StackPanel>
+                <TextBlock Text="ИС «Фонд библиотеки»" FontSize="18" FontWeight="Bold" 
+                           Foreground="#2C3E50" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                <TextBlock Text="Авторизация в системе" Foreground="Gray"
+                           HorizontalAlignment="Center" Margin="0,0,0,18"/>
+
+                <TextBlock Text="Логин:" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <TextBox Name="LoginTB" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Пароль:" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                <PasswordBox Name="PasswordPB" Margin="0,0,0,18"/>
+
+                <Button Name="LoginBtn" Content="Войти" Height="30" Click="LoginBtn_Click" Margin="0,0,0,8"/>
+                <Button Name="GuestBtn" Content="Войти как Аналитик" Background="White" Click="GuestBtn_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

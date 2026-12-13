@@ -1,0 +1,55 @@
+﻿<Page x:Class="AkhmetshinLibraryFund.AddEditFundPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Карточка фонда">
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Style="{StaticResource CardBorderStyle}" Padding="20" Width="500">
+            <StackPanel>
+                <TextBlock Text="Карточка библиотечного фонда" FontSize="16" FontWeight="Bold" Foreground="#2C3E50"
+                           HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Библиотека-филиал:"/>
+                <TextBox Name="LibNameTB" Margin="0,2,0,8" IsReadOnly="True" Background="#EAECEE"/>
+
+                <TextBlock Text="Название фонда:"/>
+                <TextBox Text="{Binding Название_фонда}" Margin="0,2,0,10"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
+                    <Image Name="CurrentImg" Width="80" Height="80" Stretch="Uniform" Margin="0,0,12,0"/>
+                    <Button Name="ImageBtn" Content="Выбрать изображение" VerticalAlignment="Center" Click="ImageBtn_Click"/>
+                </StackPanel>
+
+                <TextBlock Text="Текущие остатки (меняются только при оформлении пополнения):" Foreground="Gray" Margin="0,0,0,4"/>
+                <UniformGrid Columns="3" Margin="0,0,0,14">
+                    <StackPanel Margin="2">
+                        <TextBlock Text="Книг:"/>
+                        <TextBox Text="{Binding Количество_книг}" IsReadOnly="True" Background="#EAECEE"/>
+                    </StackPanel>
+                    <StackPanel Margin="2">
+                        <TextBlock Text="Журналов:"/>
+                        <TextBox Text="{Binding Количество_журналов}" IsReadOnly="True" Background="#EAECEE"/>
+                    </StackPanel>
+                    <StackPanel Margin="2">
+                        <TextBlock Text="Газет:"/>
+                        <TextBox Text="{Binding Количество_газет}" IsReadOnly="True" Background="#EAECEE"/>
+                    </StackPanel>
+                    <StackPanel Margin="2">
+                        <TextBlock Text="Сборников:"/>
+                        <TextBox Text="{Binding Количество_сборников}" IsReadOnly="True" Background="#EAECEE"/>
+                    </StackPanel>
+                    <StackPanel Margin="2">
+                        <TextBlock Text="Диссертаций:"/>
+                        <TextBox Text="{Binding Количество_диссертаций}" IsReadOnly="True" Background="#EAECEE"/>
+                    </StackPanel>
+                    <StackPanel Margin="2">
+                        <TextBlock Text="Рефератов:"/>
+                        <TextBox Text="{Binding Количество_рефератов}" IsReadOnly="True" Background="#EAECEE"/>
+                    </StackPanel>
+                </UniformGrid>
+
+                <Button Name="SaveBtn" Content="Сохранить" Width="150" Click="SaveBtn_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

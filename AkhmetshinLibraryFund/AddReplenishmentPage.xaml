@@ -1,0 +1,68 @@
+﻿<Page x:Class="AkhmetshinLibraryFund.AddReplenishmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оформление пополнения фонда">
+
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center">
+        <Border Style="{StaticResource CardBorderStyle}" Padding="20" Width="480">
+            <StackPanel>
+                <TextBlock Text="Акт пополнения фонда" FontSize="16" FontWeight="Bold" Foreground="#2C3E50"
+                           HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Фонд:"/>
+                <TextBox Name="FundInfoTB" Margin="0,2,0,8" IsReadOnly="True" Background="#EAECEE"/>
+
+                <TextBlock Text="Сотрудник:"/>
+                <ComboBox Name="EmployeeCB" Margin="0,2,0,8" SelectedValuePath="Код_сотрудника" DisplayMemberPath="FullName"/>
+
+                <TextBlock Text="Тип литературы:"/>
+                <ComboBox Name="TypeCB" Margin="0,2,0,8" DisplayMemberPath="Название_типа" SelectedValuePath="Код_типа"/>
+
+                <TextBlock Text="Источник литературы:"/>
+                <ComboBox Name="SourceCB" Margin="0,2,0,8" IsEditable="True" Text="Госзакупка">
+                    <ComboBoxItem Content="Госзакупка"/>
+                    <ComboBoxItem Content="Подписка"/>
+                    <ComboBoxItem Content="Дар читателя"/>
+                    <ComboBoxItem Content="Дар издательства"/>
+                    <ComboBoxItem Content="Спонсорская помощь"/>
+                </ComboBox>
+
+                <TextBlock Text="Издательство:"/>
+                <TextBox Name="PublisherTB" Margin="0,2,0,8"/>
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="95"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Дата издания:"/>
+                        <DatePicker Name="PublishDateDP" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Дата пополнения:"/>
+                        <DatePicker Name="ReplenishDateDP" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Время (ЧЧ:ММ):"/>
+                        <TextBox Name="ReplenishTimeTB" Margin="0,2,0,0" MaxLength="5"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Количество экземпляров:"/>
+                <TextBox Name="CountTB" Margin="0,2,0,15" Text="1"/>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Name="SaveBtn" Content="Сохранить" Width="140" Margin="0,0,10,0" Click="SaveBtn_Click"/>
+                    <Button Name="CancelBtn" Content="Отмена" Width="100" Background="White" Click="CancelBtn_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

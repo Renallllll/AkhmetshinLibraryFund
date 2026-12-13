@@ -1,0 +1,72 @@
+﻿<Page x:Class="AkhmetshinLibraryFund.FundPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Фонды библиотеки" IsVisibleChanged="Page_IsVisibleChanged">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#D6E4F0" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+            <TextBlock Name="LibraryHeaderTB" FontSize="16" FontWeight="Bold" Foreground="#2C3E50"/>
+        </Border>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Поиск фонда:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox Name="SearchTB" Width="190" TextChanged="SearchTB_TextChanged" Margin="0,0,15,0"/>
+
+            <TextBlock Text="Сортировка по книгам:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox Name="SortCB" Width="160" SelectionChanged="SortCB_SelectionChanged">
+                <ComboBoxItem Content="По умолчанию" IsSelected="True"/>
+                <ComboBoxItem Content="По возрастанию"/>
+                <ComboBoxItem Content="По убыванию"/>
+            </ComboBox>
+        </StackPanel>
+
+        <ListView Grid.Row="2" Name="FundLV" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="10" Margin="0,4">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="95"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="{Binding ActionColumnWidth}"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Grid.Column="0" Source="{Binding FundImagePath}" Width="80" Height="80" Stretch="Uniform"/>
+
+                            <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Название_фонда}" FontSize="16" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,5"/>
+                                <TextBlock Text="{Binding FundCompositionText}" TextWrapping="Wrap" Foreground="#333"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                <Button Name="ReplenishBtn" Content="Пополнить" Margin="0,2"
+                                        Visibility="{Binding CanReplenishVis}" Click="ReplenishBtn_Click"/>
+                                <Button Name="EditBtn" Content="Изменить" Margin="0,2"
+                                        Visibility="{Binding CanEditVis}" Click="EditBtn_Click"/>
+                                <Button Name="DeleteBtn" Content="Удалить" Margin="0,2"
+                                        Style="{StaticResource DangerButtonStyle}"
+                                        Visibility="{Binding CanDeleteVis}" Click="DeleteBtn_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Name="BottomPanel" Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Name="AddFundBtn" Content="Добавить фонд" Click="AddFundBtn_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
